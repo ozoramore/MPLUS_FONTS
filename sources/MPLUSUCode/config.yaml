@@ -1,0 +1,7 @@
+sources:
+  - merged_ufo/MPLUSUCode.designspace
+buildVariable: True
+buildStatic: True
+autohintTTF: False
+outputDir: "../../fonts/MPLUSUCode"
+cleanUp: True

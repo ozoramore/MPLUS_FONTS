@@ -29,6 +29,7 @@ Run these from the repository root.
 | `make build_MPLUS3` | Builds only M PLUS 3 (Japanese, with the shared Kanji) |
 | `make build_MPLUSU` | Builds only M PLUS U |
 | `make build_MPLUS1Code` | Builds only M PLUS 1 Code (width 500 + Kana + Kanji) |
+| `make build_MPLUSUCode` | Builds only M PLUS U Code (width-500 Code Latin + M PLUS U Kana + shared Kanji, Thin to Bold) |
 | `make build_MPLUSCodeLatin` | Builds only M PLUS Code Latin (widths 500 and 600) |
 | `make check_MPLUS3` | Prints how the Kanji will be merged into each MPLUS3 master (builds nothing; run `make prep_MPLUS3 prep_MPLUSKanji` first) |
 | `make clean` | Deletes generated working directories (`masters`, `merged_ufo`, `instances`); `fonts/` is kept |

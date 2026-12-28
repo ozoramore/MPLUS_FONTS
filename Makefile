@@ -6,7 +6,7 @@ help:
 	@echo "###"
 	@echo
 	@echo "  make build:         Builds all fonts and places them in the fonts/ directory"
-	@echo "  make build_<name>:  Builds a single family: MPLUS1 MPLUS2 MPLUS3 MPLUSU MPLUS1Code MPLUSCodeLatin MPLUS1CodeLIG MPLUSCodeLIGLatin MPLUSF"
+	@echo "  make build_<name>:  Builds a single family: MPLUS1 MPLUS2 MPLUS3 MPLUSU MPLUS1Code MPLUSUCode MPLUSCodeLatin MPLUS1CodeLIG MPLUSCodeLIGLatin MPLUSF"
 	@echo "  make check_MPLUS3:  Prints the Kanji merge plan for MPLUS3 (builds nothing)"
 	@echo
 
@@ -76,6 +76,10 @@ compile_MPLUS1Code: venv
 	. venv/bin/activate; gftools builder sources/MPLUS1Code/config.yaml;
 	. venv/bin/activate; python3 sources/scripts/fix_xavgcharwidth.py fonts/MPLUS1Code;
 
+compile_MPLUSUCode: venv
+	. venv/bin/activate; gftools builder sources/MPLUSUCode/config.yaml;
+	. venv/bin/activate; python3 sources/scripts/fix_xavgcharwidth.py fonts/MPLUSUCode;
+
 compile_MPLUSCodeLatin: venv
 	. venv/bin/activate; gftools builder sources/MPLUSCodeLatin/config.yaml;
 	. venv/bin/activate; python3 sources/scripts/fix_stat_wdth.py fonts/MPLUSCodeLatin;
@@ -89,7 +93,7 @@ compile_MPLUSCodeLIGLatin: venv
 	. venv/bin/activate; python3 sources/scripts/fix_xavgcharwidth.py fonts/MPLUSCodeLIGLatin;
 	. venv/bin/activate; python3 sources/scripts/fix_stat_wdth.py fonts/MPLUSCodeLIGLatin;
 
-compile: compile_MPLUS1 compile_MPLUS2 compile_MPLUS3 compile_MPLUSU compile_MPLUS1Code compile_MPLUSCodeLatin compile_MPLUS1CodeLIG compile_MPLUSCodeLIGLatin
+compile: compile_MPLUS1 compile_MPLUS2 compile_MPLUS3 compile_MPLUSU compile_MPLUS1Code compile_MPLUSUCode compile_MPLUSCodeLatin compile_MPLUS1CodeLIG compile_MPLUSCodeLIGLatin
 
 #############################################################
 ####################### Build scripts #######################
@@ -112,6 +116,9 @@ merge_MPLUSU: venv
 
 merge_MPLUS1Code: venv
 	. venv/bin/activate; python3 sources/scripts/merge.py MPLUS1Code;
+
+merge_MPLUSUCode: venv
+	. venv/bin/activate; python3 sources/scripts/merge_mplusucode.py;
 
 merge_MPLUSCodeLatin: venv
 	. venv/bin/activate; python3 sources/scripts/merge.py MPLUSCodeLatin;
@@ -153,7 +160,7 @@ clean:
 	find . -depth -type d -name "instances" -exec rm -rf {} +
 
 # Builds everything. merge_MPLUS3 and merge_LIG must run after merge (merge deletes fonts/).
-build: venv clean prep instancer merge merge_MPLUS3 merge_LIG compile build_MPLUSF
+build: venv clean prep instancer merge merge_MPLUS3 merge_MPLUSUCode merge_LIG compile build_MPLUSF
 
 #############################################################
 ################## Build a single family ####################
@@ -172,6 +179,9 @@ build_MPLUS3: venv prep_MPLUS3 prep_MPLUSKanji merge_MPLUS3 compile_MPLUS3
 
 # MPLUS1Code: width-500 masters of the Code source + Kana from MPLUS1 + shared Kanji (needs instances)
 build_MPLUS1Code: venv prep_MPLUS1 prep_MPLUS1Code prep_MPLUSKanji instancer merge_MPLUS1Code compile_MPLUS1Code
+
+# MPLUSUCode: width-500 Latin + interpolated MPLUSU Kana and shared Kanji
+build_MPLUSUCode: venv prep_MPLUSU prep_MPLUS1Code prep_MPLUSKanji merge_MPLUSUCode compile_MPLUSUCode
 
 # MPLUSCodeLatin: Latin-only copy of the Code source (width 500 and 600)
 build_MPLUSCodeLatin: venv prep_MPLUS1Code merge_MPLUSCodeLatin compile_MPLUSCodeLatin

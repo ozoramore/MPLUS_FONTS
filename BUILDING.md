@@ -23,6 +23,7 @@ Run these from the repository root.
 | `make build_MPLUS3` | Builds only M PLUS 3 (Japanese, with the shared Kanji) |
 | `make build_MPLUSU` | Builds only M PLUS U |
 | `make build_MPLUS1Code` | Builds only M PLUS 1 Code (width 500 + Kana + Kanji) |
+| `make build_MPLUSUCode` | Builds only M PLUS U Code (width-500 Code Latin + M PLUS U Kana + shared Kanji, Thin to Bold) |
 | `make build_MPLUSCodeLatin` | Builds only M PLUS Code Latin (widths 500 and 600) |
 | `make build_MPLUS1CodeLIG` | Builds only M PLUS 1 Code LIG (width 50 + Kana + Kanji, ligatures) |
 | `make build_MPLUSCodeLIGLatin` | Builds only M PLUS Code LIG Latin (widths 50 and 60, ligatures) |
@@ -41,6 +42,7 @@ Output goes to `fonts/<Family>/` (`otf/`, `ttf/`, `variable/`, `webfonts/`).
    - MPLUS1 / MPLUS2 / MPLUSU: `sources/scripts/merge.py` merges the shared Kanji (`sources/MPLUSKanji`) into each master with `ufomerge`, and installs `sources/scripts/features.fea`.
    - MPLUS3: `sources/scripts/merge_mplus3.py` does the same for MPLUS3 (see below).
    - MPLUS1Code: only the width-500 masters (file names without `60`) are used; Kana comes from MPLUS1 (`sources/MPLUS1Code/kana_glyphs.txt`), Kanji from the Kanji instances, features from `sources/scripts/code.fea`.
+   - MPLUSUCode: `sources/scripts/merge_mplusucode.py` uses the width-500 Code Latin masters and interpolates M PLUS U and the shared Kanji at the matching Thin, Regular and Bold weights. Code Latin wins on overlap. The family uses `sources/scripts/code.fea` rather than the proportional kerning and vertical layout of M PLUS U. It has a weight axis only (100–700, default 400).
    - MPLUSCodeLatin: copy of all MPLUS1Code masters (widths 500 and 600), renamed to "M PLUS Code Latin".
    - MPLUS1CodeLIG / MPLUSCodeLIGLatin: `sources/scripts/merge_lig.py` (helpers in `lig_tools.py`) builds both from `sources/MPLUScodeLIG` (one `.glyphs` source with widths 50 and 60):
      - It first patches every LIG master: each ligature glyph gets a one-cell advance (the width of `space`) and the right GDEF category. This is the same job as the Glyphs macro `mll_v61.py`, which is run before exporting but is not saved in the `.glyphs`.
@@ -62,6 +64,7 @@ Output goes to `fonts/<Family>/` (`otf/`, `ttf/`, `variable/`, `webfonts/`).
 - The warning `Feature rvrn has not been defined` during the pre-check is harmless.
 
 ## Troubleshooting
+- **M PLUS U Code in Windows Terminal:** the font declares a monospaced PANOSE proportion for the font picker while retaining separate halfwidth and fullwidth advances. If an older build is installed, replace it with a rebuilt TTF and restart Windows Terminal.
 - `No matching distribution found for pygit2` / `Failed to build cryptography`: Python is too old or no pre-built packages exist for it. Use Python 3.12 (see Requirements).
 - `zsh: no matches found: --include=*.glif`: quote wildcards, e.g. `--include='*.glif'`.
 - Empty folders such as `fonts/MPLUS1 2`: harmless leftovers created by macOS; delete with `rmdir`.
